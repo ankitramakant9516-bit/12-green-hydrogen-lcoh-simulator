@@ -1,0 +1,7 @@
+parameter,baseline_lcoh_usd,low_lcoh_usd,high_lcoh_usd,swing_usd_per_kg
+RE Electricity Tariff (+/-25%),3.2729,2.7925,3.7532,0.9607
+Electrolyzer CAPEX (+/-25%),3.2729,2.9494,3.5964,0.647
+Specific Electricity (+/-10%),3.2729,2.9513,3.5944,0.6431
+Capacity Factor (+/-25%),3.2729,3.5757,3.0406,0.5352
+WACC (+/-25%),3.2729,3.1486,3.4081,0.2595
+Stack Lifetime (+/-25%),3.2729,3.2849,3.2062,0.0786

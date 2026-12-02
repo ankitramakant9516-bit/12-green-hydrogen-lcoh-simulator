@@ -1,0 +1,115 @@
+{
+  "metadata": {
+    "sources": [
+      "IEA Global Hydrogen Review 2024",
+      "IRENA Green Hydrogen Cost Reduction (2020-2025 updates)",
+      "MNRE National Green Hydrogen Standard Notification (August 2023, <= 2 kg CO2e/kg H2)",
+      "CEA India CO2 Baseline Database v19 (0.716 kg CO2/kWh)"
+    ]
+  },
+  "defaults": {
+    "plant_mw": 100.0,
+    "project_years": 20,
+    "wacc": 0.085,
+    "fx_inr_per_usd": 84.0,
+    "water_cost_usd_per_l": 0.004,
+    "water_co2_kg_per_l": 0.001,
+    "thermal_heat_usd_per_kwh": 0.018,
+    "thermal_heat_co2_kg_per_kwh": 0.020,
+    "cea_grid_co2_kg_per_kwh": 0.716,
+    "h2_lhv_kwh_per_kg": 33.33,
+    "mnre_standard_kg_co2_per_kg": 2.0,
+    "grey_smr_lcoh_usd_per_kg": 1.75,
+    "grey_smr_co2_kg_per_kg": 10.5,
+    "blue_smr_ccs_lcoh_usd_per_kg": 2.45,
+    "blue_smr_ccs_co2_kg_per_kg": 2.2
+  },
+  "electrolyzers": {
+    "alkaline": {
+      "label": "Alkaline (ALK)",
+      "capex_usd_per_kw": 850.0,
+      "specific_elec_kwh_per_kg": 51.5,
+      "thermal_kwh_per_kg": 0.0,
+      "stack_lifetime_hrs": 80000.0,
+      "stack_replacement_frac": 0.35,
+      "degradation_pct_per_1000h": 0.12,
+      "fixed_om_pct_capex": 0.025,
+      "water_l_per_kg": 11.5,
+      "footprint_m2_per_mw": 95.0,
+      "embodied_co2_kg_per_kg_h2": 0.11
+    },
+    "pem": {
+      "label": "Proton Exchange Membrane (PEM)",
+      "capex_usd_per_kw": 1150.0,
+      "specific_elec_kwh_per_kg": 54.0,
+      "thermal_kwh_per_kg": 0.0,
+      "stack_lifetime_hrs": 65000.0,
+      "stack_replacement_frac": 0.40,
+      "degradation_pct_per_1000h": 0.18,
+      "fixed_om_pct_capex": 0.030,
+      "water_l_per_kg": 10.5,
+      "footprint_m2_per_mw": 48.0,
+      "embodied_co2_kg_per_kg_h2": 0.13
+    },
+    "soec": {
+      "label": "Solid Oxide Electrolyzer (SOEC)",
+      "capex_usd_per_kw": 1850.0,
+      "specific_elec_kwh_per_kg": 39.5,
+      "thermal_kwh_per_kg": 7.5,
+      "stack_lifetime_hrs": 25000.0,
+      "stack_replacement_frac": 0.45,
+      "degradation_pct_per_1000h": 0.45,
+      "fixed_om_pct_capex": 0.035,
+      "water_l_per_kg": 10.0,
+      "footprint_m2_per_mw": 65.0,
+      "embodied_co2_kg_per_kg_h2": 0.16
+    }
+  },
+  "indian_states": {
+    "gujarat": {
+      "label": "Gujarat (Kutch Hybrid)",
+      "re_tariff_usd_per_mwh": 36.0,
+      "capacity_factor": 0.56,
+      "re_lca_co2_kg_per_kwh": 0.028,
+      "grid_backup_share": 0.0,
+      "water_cost_usd_per_l": 0.0050,
+      "ists_waiver": true
+    },
+    "rajasthan": {
+      "label": "Rajasthan (Thar Solar-Wind)",
+      "re_tariff_usd_per_mwh": 34.0,
+      "capacity_factor": 0.53,
+      "re_lca_co2_kg_per_kwh": 0.030,
+      "grid_backup_share": 0.0,
+      "water_cost_usd_per_l": 0.0055,
+      "ists_waiver": true
+    },
+    "tamil_nadu": {
+      "label": "Tamil Nadu (Southern Wind-Solar)",
+      "re_tariff_usd_per_mwh": 38.0,
+      "capacity_factor": 0.52,
+      "re_lca_co2_kg_per_kwh": 0.026,
+      "grid_backup_share": 0.0,
+      "water_cost_usd_per_l": 0.0040,
+      "ists_waiver": true
+    },
+    "karnataka": {
+      "label": "Karnataka (RTC Hybrid)",
+      "re_tariff_usd_per_mwh": 40.0,
+      "capacity_factor": 0.49,
+      "re_lca_co2_kg_per_kwh": 0.030,
+      "grid_backup_share": 0.0,
+      "water_cost_usd_per_l": 0.0040,
+      "ists_waiver": true
+    },
+    "maharashtra": {
+      "label": "Maharashtra (Open-Access Hybrid)",
+      "re_tariff_usd_per_mwh": 45.0,
+      "capacity_factor": 0.44,
+      "re_lca_co2_kg_per_kwh": 0.033,
+      "grid_backup_share": 0.0,
+      "water_cost_usd_per_l": 0.0040,
+      "ists_waiver": true
+    }
+  }
+}
