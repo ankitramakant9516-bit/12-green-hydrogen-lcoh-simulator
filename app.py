@@ -79,7 +79,7 @@ with tab_bd:
         labels={"x": "Cost Component", "y": "USD / kg H2"},
         title=f"LCOH Component Breakdown: {specs['electrolyzers'][technology]['label']}",
     )
-    st.plotly_chart(fig_bd, use_container_width=True)
+    st.plotly_chart(fig_bd, width="stretch")
 
 with tab_st:
     mat_df = run_state_technology_matrix(specs=specs)
@@ -93,8 +93,8 @@ with tab_st:
         labels={"lcoh_usd_per_kg": "LCOH (USD / kg H2)"},
     )
     fig_st.add_hline(y=1.75, line_dash="dash", annotation_text="Grey SMR ($1.75/kg)")
-    st.plotly_chart(fig_st, use_container_width=True)
-    st.dataframe(mat_df, use_container_width=True, hide_index=True)
+    st.plotly_chart(fig_st, width="stretch")
+    st.dataframe(mat_df, width="stretch", hide_index=True)
 
 with tab_tor:
     t_df = run_tornado_sensitivity(technology, state, perturbation=0.25, specs=specs).iloc[::-1]
@@ -103,4 +103,4 @@ with tab_tor:
     fig_tor.add_trace(go.Bar(y=t_df["parameter"], x=t_df["low_lcoh_usd"] - base_v, base=base_v, orientation="h", name="-25%", marker_color="#2e86c1"))
     fig_tor.add_trace(go.Bar(y=t_df["parameter"], x=t_df["high_lcoh_usd"] - base_v, base=base_v, orientation="h", name="+25%", marker_color="#c0392b"))
     fig_tor.update_layout(barmode="overlay", title="1-Way Tornado Sensitivity (+/-25%)", xaxis_title="LCOH (USD / kg H2)")
-    st.plotly_chart(fig_tor, use_container_width=True)
+    st.plotly_chart(fig_tor, width="stretch")
